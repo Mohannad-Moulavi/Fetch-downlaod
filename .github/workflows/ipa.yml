@@ -1,1 +1,25 @@
-
+name: Build TurboFetch IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test engine and build unsigned iPhone app
+        run: |
+          echo "b7f299ff6c8466b01e7135fefb63c80e367e90a5bc4165f605b021f60267618b  TurboFetch-M5.zip" | shasum -a 256 -c -
+          unzip -q TurboFetch-M5.zip -d source
+          bash source/Scripts/build.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: TurboFetch-unsigned
+          path: source/out/TurboFetch.ipa*
+          if-no-files-found: error
