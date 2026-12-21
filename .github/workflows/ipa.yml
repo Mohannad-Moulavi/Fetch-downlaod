@@ -15,8 +15,8 @@ jobs:
           persist-credentials: false
       - name: Test engine and build unsigned iPhone app
         run: |
-          echo "b7f299ff6c8466b01e7135fefb63c80e367e90a5bc4165f605b021f60267618b  TurboFetch-M5.zip" | shasum -a 256 -c -
-          unzip -q TurboFetch-M5.zip -d source
+          echo "80e3d4236c1202e56dca256e1c11337bf8e582b2257a58151c6ab71d40db79d2  TurboFetch-M6.zip" | shasum -a 256 -c -
+          unzip -q TurboFetch-M6.zip -d source
           bash source/Scripts/build.sh
       - uses: actions/upload-artifact@v7
         with:
